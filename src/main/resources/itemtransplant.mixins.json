@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.example.itemtransplant.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "RegistryBootstrapMixin"
+  ],
+  "client": [
+    "ItemStackNbtMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

@@ -4,11 +4,14 @@ plugins {
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+	// BRRP 0.7.0 (Fabric, MC 1.16.5) is published on the Modrinth maven.
+	maven {
+		name = "Modrinth"
+		url = "https://api.modrinth.com/maven"
+		content {
+			includeGroup "maven.modrinth"
+		}
+	}
 }
 
 dependencies {
@@ -19,6 +22,10 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// BRRP: runtime resource pack for models/textures (no external resource pack required).
+	// 0.7.0 Fabric 1.16.5 has no hard dependency on other mods.
+	modImplementation "maven.modrinth:brrp:${project.brrp_version}"
 }
 
 processResources {
