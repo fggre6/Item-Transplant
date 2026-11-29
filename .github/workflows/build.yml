@@ -1,5 +1,6 @@
 name: build
 
+# Re-trigger CI after Actions enablement on this fork.
 # This repo is branch-per-version (HEAD -> 1.16.5); there is no main branch.
 # Trigger on every push/PR so CI actually runs on the version branches.
 on: [push, pull_request]
