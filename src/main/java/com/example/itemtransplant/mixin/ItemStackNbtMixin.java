@@ -2,7 +2,6 @@ package com.example.itemtransplant.mixin;
 
 import com.example.itemtransplant.ItemTransplantMod;
 import com.example.itemtransplant.registry.InjectedItemRegistry;
-import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,11 +31,14 @@ public abstract class ItemStackNbtMixin {
             method = "<init>(Lnet/minecraft/nbt/CompoundTag;)V",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/core/Registry;get(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/Object;"
+                    // Verified from 1.16.5 bytecode: Registry.ITEM is a DefaultedRegistry,
+                    // and the INVOKEVIRTUAL owner is net.minecraft.core.DefaultedRegistry,
+                    // NOT the Registry interface. Using the interface owner scanned 0 targets.
+                    target = "Lnet/minecraft/core/DefaultedRegistry;get(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/Object;"
             ),
             remap = true
     )
-    private Object itemtransplant$resolveItem(Registry<Object> registry, ResourceLocation id) {
+    private Object itemtransplant$resolveItem(net.minecraft.core.DefaultedRegistry<Object> registry, ResourceLocation id) {
         // Try our injected-item table first.
         Item injected = InjectedItemRegistry.resolveNetworkItem(String.valueOf(id));
         if (injected != null) {
