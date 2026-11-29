@@ -6,7 +6,9 @@
     "RegistryBootstrapMixin"
   ],
   "client": [
-    "ItemStackNbtMixin"
+    "ItemStackNbtMixin",
+    "ItemBehaviorMixin",
+    "ItemInHandRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

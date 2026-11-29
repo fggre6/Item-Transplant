@@ -1,5 +1,6 @@
 package com.example.itemtransplant;
 
+import com.example.itemtransplant.behavior.BehaviorRegistry;
 import com.example.itemtransplant.config.ModConfig;
 import com.example.itemtransplant.resource.RuntimeResources;
 import net.fabricmc.api.ClientModInitializer;
@@ -30,5 +31,8 @@ public final class ItemTransplantMod implements ClientModInitializer {
         // Why: project_constraints #5 - runtime injection, no external pack.
         RuntimeResources.register();
         RuntimeResources.populate();
+
+        // M4: load high-version behavior profiles for local interaction prediction.
+        BehaviorRegistry.initialize(ModConfig.get().targetVersion);
     }
 }
