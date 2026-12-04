@@ -14,9 +14,6 @@
   "entrypoints": {
     "client": [
       "com.example.itemtransplant.ItemTransplantMod"
-    ],
-    "viafabric:via_api_initialized": [
-      "com.example.itemtransplant.integration.ViaFabricIntegration"
     ]
   },
   "mixins": [
@@ -26,8 +23,5 @@
     "fabricloader": ">=0.14.21",
     "minecraft": "~1.16.5",
     "java": ">=8"
-  },
-  "suggests": {
-    "viafabric": "*"
   }
 }

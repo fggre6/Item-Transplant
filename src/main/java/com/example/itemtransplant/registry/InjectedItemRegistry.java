@@ -25,8 +25,6 @@ public final class InjectedItemRegistry {
     private static final Map<String, Item> BY_INJECTED_ID = new LinkedHashMap<>();
     /** raw network id (e.g. minecraft:poplar_sapling) -> injected id (itemtransplant:...) */
     private static final Map<String, String> ID_REDIRECT = new HashMap<>();
-    /** injected id -> high-version id (reverse lookup for C2S reporting) */
-    private static final Map<String, String> HIGH_ID_BY_INJECTED = new HashMap<>();
     private static boolean initialized = false;
 
     private InjectedItemRegistry() {
@@ -62,7 +60,6 @@ public final class InjectedItemRegistry {
                 BY_HIGH_ID.put(entry.highId, item);
                 BY_INJECTED_ID.put(entry.injectedId, item);
                 ID_REDIRECT.put(entry.highId, entry.injectedId);
-                HIGH_ID_BY_INJECTED.put(entry.injectedId, entry.highId);
                 ok++;
             } catch (Exception e) {
                 ItemTransplantMod.LOGGER.warn("[ItemTransplant] failed to inject " + entry.injectedId
@@ -120,24 +117,6 @@ public final class InjectedItemRegistry {
             return BY_INJECTED_ID.get(injectedId);
         }
         return null;
-    }
-
-    /** True if the given client Item is one of our injected items. */
-    public static boolean isInjected(Item item) {
-        if (item == null) {
-            return false;
-        }
-        ResourceLocation id = Registry.ITEM.getKey(item);
-        return id != null && BY_INJECTED_ID.containsKey(id.toString());
-    }
-
-    /** High-version id (e.g. minecraft:poplar_sapling) for an injected item, or null. */
-    public static String highIdFor(Item item) {
-        if (item == null) {
-            return null;
-        }
-        ResourceLocation id = Registry.ITEM.getKey(item);
-        return id == null ? null : HIGH_ID_BY_INJECTED.get(id.toString());
     }
 
     public static boolean isInitialized() {
