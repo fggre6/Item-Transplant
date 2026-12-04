@@ -12,6 +12,14 @@ repositories {
 			includeGroup "maven.modrinth"
 		}
 	}
+	// ViaVersion API for compile-time only (C2S HandItemProvider integration).
+	maven {
+		name = "ViaVersion"
+		url = "https://repo.viaversion.com"
+		content {
+			includeGroup "com.viaversion"
+		}
+	}
 }
 
 dependencies {
@@ -26,6 +34,11 @@ dependencies {
 	// BRRP: runtime resource pack for models/textures (no external resource pack required).
 	// 0.7.0 Fabric 1.16.5 has no hard dependency on other mods.
 	modImplementation "maven.modrinth:brrp:${project.brrp_version}"
+
+	// ViaVersion API: compile-time only, NOT bundled into the jar. Keeps our
+	// artifact MIT and avoids copying ViaFabric's GPL source. Runtime is provided
+	// by the official ViaFabric mod.
+	compileOnly "com.viaversion:viaversion:${project.viaversion_version}"
 }
 
 processResources {

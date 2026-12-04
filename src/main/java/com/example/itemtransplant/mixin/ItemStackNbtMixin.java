@@ -14,14 +14,18 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  * B3 - rewrites high-version item ids at the deserialization boundary.
  *
  * WHY THIS POINT (user decision #1):
- * - ViaFabricPlus downgrades the packet to a 1.16.5-readable shape before it
- *   reaches ItemStack decoding. We therefore do NOT touch Netty ByteBuf
- *   (hand-rolling bytes in 1.16.5's serializer is error-prone / misalignment).
+ * - Whatever external protocol bridge is in use must first deliver a packet in
+ *   1.16.5-readable shape; we do NOT touch Netty ByteBuf (hand-rolling bytes in
+ *   1.16.5's serializer is error-prone / misalignment).
  * - In 1.16.5, FriendlyByteBuf.readItem() builds an ItemStack from a CompoundTag
  *   via ItemStack.of(tag) -> new ItemStack(tag), whose constructor resolves the
- *   item with Registry.ITEM.get(new ResourceLocation(tag.getString("id"))).
- * - @Redirect on that Registry.get call replaces the resolved Item with our
- *   injected one, before the object is ever handed to game logic.
+ *   item with DefaultedRegistry.get(new ResourceLocation(tag.getString("id"))).
+ * - @Redirect on that DefaultedRegistry.get call replaces the resolved Item
+ *   with our injected one, before the object is handed to game logic.
+ *
+ * NOTE: no client-side translator is required for THIS mod to decode injected
+ * item ids - the redirect works on the already-deserialized NBT. A bridge is
+ * only needed to negotiate the connection to a newer-version server itself.
  *
  * Why @Redirect (not @Overwrite): preserves compatibility with other mods.
  */
