@@ -28,10 +28,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(ItemInHandRenderer.class)
 public abstract class ItemInHandRendererMixin {
-    @Inject(method = "renderArmWithItem(Lnet/minecraft/client/player/AbstractClientPlayer;FFLnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+    // Verified signature from official 1.16.5 mappings:
+    // renderArmWithItem(AbstractClientPlayer, float, float, InteractionHand, float,
+    //                   ItemStack, float, PoseStack, MultiBufferSource, int)
+    // Note the float between InteractionHand and ItemStack - omitting it scanned 0 targets.
+    @Inject(method = "renderArmWithItem(Lnet/minecraft/client/player/AbstractClientPlayer;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At("HEAD"), remap = true)
     private void itemtransplant$onRenderArm(AbstractClientPlayer player, float f1, float f2,
-                                            InteractionHand hand, ItemStack stack, float f3,
+                                            InteractionHand hand, float f3, ItemStack stack, float f4,
                                             PoseStack poseStack, MultiBufferSource buffers,
                                             int light, CallbackInfo ci) {
         BehaviorProfile profile = BehaviorRegistry.get(stack);
